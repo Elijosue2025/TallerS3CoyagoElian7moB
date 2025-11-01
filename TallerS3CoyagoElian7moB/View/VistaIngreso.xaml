@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TallerS3CoyagoElian7moB.View.VistaIngreso"
+             Title="VistaIngreso">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Estilos Implícitos -->
+            <Style TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="Padding" Value="15"/>
+                <Setter Property="CornerRadius" Value="10"/>
+                <Setter Property="HasShadow" Value="True"/>
+                <Setter Property="Margin" Value="0,5"/>
+            </Style>
+
+            <Style TargetType="Label">
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="TextColor" Value="#333333"/>
+                <Setter Property="Margin" Value="0,5,0,2"/>
+            </Style>
+
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="#000000"/>
+                <Setter Property="PlaceholderColor" Value="#999999"/>
+                <Setter Property="BackgroundColor" Value="#F5F5F5"/>
+                <Setter Property="Margin" Value="0,0,0,10"/>
+            </Style>
+
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="#000000"/>
+                <Setter Property="TitleColor" Value="#666666"/>
+                <Setter Property="BackgroundColor" Value="#F5F5F5"/>
+                <Setter Property="Margin" Value="0,0,0,10"/>
+            </Style>
+
+            <Style TargetType="DatePicker">
+                <Setter Property="TextColor" Value="#000000"/>
+                <Setter Property="BackgroundColor" Value="#F5F5F5"/>
+                <Setter Property="Margin" Value="0,0,0,10"/>
+            </Style>
+
+            <Style TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#2196F3"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="CornerRadius" Value="8"/>
+                <Setter Property="HeightRequest" Value="50"/>
+                <Setter Property="Margin" Value="0,10,0,0"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Header -->
+            <Frame BackgroundColor="#2196F3" Padding="20">
+                <Label Text="REGISTRO DE CONTACTO"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"/>
+            </Frame>
+
+            <!-- Formulario -->
+            <Frame>
+                <VerticalStackLayout Spacing="10">
+
+                    <!-- Tipo de Identificación -->
+                    <Label Text="Tipo de Identificación" FontAttributes="Bold"/>
+                    <Picker x:Name="pickerTipoId"
+                            Title="Seleccione tipo"
+                            SelectedIndexChanged="OnTipoIdChanged">
+                        <Picker.Items>
+                            <x:String>CI</x:String>
+                            <x:String>RUC</x:String>
+                            <x:String>Pasaporte</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <!-- Número de Identificación -->
+                    <Label Text="Número de Identificación" FontAttributes="Bold"/>
+                    <Entry x:Name="entryIdentificacion"
+                           Placeholder="Ingrese identificación"
+                           TextChanged="OnIdentificacionChanged"/>
+                    <Label x:Name="lblErrorId"
+                           Text=""
+                           TextColor="Red"
+                           FontSize="12"
+                           IsVisible="False"/>
+
+                    <!-- Nombres -->
+                    <Label Text="Nombres" FontAttributes="Bold"/>
+                    <Entry x:Name="entryNombres"
+                           Placeholder="Ingrese nombres completos"/>
+
+                    <!-- Apellidos -->
+                    <Label Text="Apellidos" FontAttributes="Bold"/>
+                    <Entry x:Name="entryApellidos"
+                           Placeholder="Ingrese apellidos completos"/>
+
+                    <!-- Fecha -->
+                    <Label Text="Fecha de Nacimiento" FontAttributes="Bold"/>
+                    <DatePicker x:Name="dateFecha"
+                                Format="dd/MM/yyyy"
+                                MaximumDate="{x:Static x:DateTime.Now}"/>
+
+                    <!-- Correo -->
+                    <Label Text="Correo Electrónico" FontAttributes="Bold"/>
+                    <Entry x:Name="entryCorreo"
+                           Placeholder="ejemplo@correo.com"
+                           Keyboard="Email"
+                           TextChanged="OnCorreoChanged"/>
+                    <Label x:Name="lblErrorCorreo"
+                           Text="Correo inválido"
+                           TextColor="Red"
+                           FontSize="12"
+                           IsVisible="False"/>
+
+                    <!-- Salario -->
+                    <Label Text="Salario Mensual" FontAttributes="Bold"/>
+                    <Entry x:Name="entrySalario"
+                           Placeholder="0.00"
+                           Keyboard="Numeric"
+                           TextChanged="OnSalarioChanged"/>
+                    <Label x:Name="lblErrorSalario"
+                           Text="Ingrese un salario válido"
+                           TextColor="Red"
+                           FontSize="12"
+                           IsVisible="False"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botones -->
+            <Button Text="GUARDAR Y VER DETALLES"
+                    Clicked="OnGuardarClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TallerS3CoyagoElian7moB.View.VistaDetalle"
+             Title="Detalles del Contacto"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Header -->
+            <Frame Style="{StaticResource FrameHeader}">
+                <Label Text="INFORMACIÓN DEL CONTACTO"
+                       Style="{StaticResource LabelHeader}"/>
+            </Frame>
+
+            <!-- Datos Personales -->
+            <Frame Style="{StaticResource FrameSeccion}">
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="DATOS PERSONALES"
+                           Style="{StaticResource LabelTitulo}"/>
+
+                    <Grid ColumnDefinitions="140,*" 
+                          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                          RowSpacing="12" 
+                          ColumnSpacing="15">
+
+                        <Label Grid.Row="0" Grid.Column="0" 
+                               Text="Tipo ID:" 
+                               Style="{StaticResource LabelCampo}"/>
+                        <Label Grid.Row="0" Grid.Column="1" 
+                               x:Name="lblTipoId"
+                               Style="{StaticResource LabelValor}"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" 
+                               Text="Identificación:" 
+                               Style="{StaticResource LabelCampo}"/>
+                        <Label Grid.Row="1" Grid.Column="1" 
+                               x:Name="lblIdentificacion"
+                               Style="{StaticResource LabelValor}"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" 
+                               Text="Nombres:" 
+                               Style="{StaticResource LabelCampo}"/>
+                        <Label Grid.Row="2" Grid.Column="1" 
+                               x:Name="lblNombres"
+                               Style="{StaticResource LabelValor}"/>
+
+                        <Label Grid.Row="3" Grid.Column="0" 
+                               Text="Apellidos:" 
+                               Style="{StaticResource LabelCampo}"/>
+                        <Label Grid.Row="3" Grid.Column="1" 
+                               x:Name="lblApellidos"
+                               Style="{StaticResource LabelValor}"/>
+
+                        <Label Grid.Row="4" Grid.Column="0" 
+                               Text="Fecha Nac.:" 
+                               Style="{StaticResource LabelCampo}"/>
+                        <Label Grid.Row="4" Grid.Column="1" 
+                               x:Name="lblFecha"
+                               Style="{StaticResource LabelValor}"/>
+
+                        <Label Grid.Row="5" Grid.Column="0" 
+                               Text="Correo:" 
+                               Style="{StaticResource LabelCampo}"/>
+                        <Label Grid.Row="5" Grid.Column="1" 
+                               x:Name="lblCorreo"
+                               Style="{StaticResource LabelValor}"/>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Datos Financieros -->
+            <Frame Style="{StaticResource FrameSeccion}">
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="INFORMACIÓN FINANCIERA"
+                           Style="{StaticResource LabelTitulo}"/>
+
+                    <Grid ColumnDefinitions="140,*" 
+                          RowDefinitions="Auto,Auto,Auto"
+                          RowSpacing="12" 
+                          ColumnSpacing="15">
+
+                        <Label Grid.Row="0" Grid.Column="0" 
+                               Text="Salario:" 
+                               Style="{StaticResource LabelCampo}"/>
+                        <Label Grid.Row="0" Grid.Column="1" 
+                               x:Name="lblSalario"
+                               Style="{StaticResource LabelValor}"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" 
+                               Text="Aporte IESS:" 
+                               Style="{StaticResource LabelCampo}"/>
+                        <Label Grid.Row="1" Grid.Column="1" 
+                               x:Name="lblAporteIESS"
+                               Style="{StaticResource LabelValorDestacado}"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" 
+                               Text="Salario Neto:" 
+                               Style="{StaticResource LabelCampo}"/>
+                        <Label Grid.Row="2" Grid.Column="1" 
+                               x:Name="lblSalarioNeto"
+                               Style="{StaticResource LabelValorDestacado}"/>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botón Exportar -->
+            <Button Text="📄 EXPORTAR A ARCHIVO TXT"
+                    Style="{StaticResource ButtonExportar}"
+                    Clicked="OnExportarClicked"/>
+
+            <Label x:Name="lblMensaje"
+                   IsVisible="False"
+                   Style="{StaticResource LabelMensaje}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
